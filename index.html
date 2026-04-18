@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLIND — Fragancias & Café Sensorial</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-surface: #faf9f7;
+            --surface: #f5f3f0;
+            --surface-elevated: #efe8e3;
+            --surface-light: #e8dcc8;
+            --accent-cream: #8b7355;
+            --accent-coffee: #d4a574;
+            --text-primary: #2a2520;
+            --text-secondary: #6b6560;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(ellipse 800px 600px at 50% 30%, rgba(212, 165, 116, 0.08) 0%, transparent 60%), radial-gradient(ellipse 600px 800px at 80% 80%, rgba(139, 115, 85, 0.05) 0%, transparent 50%), linear-gradient(135deg, #faf9f7 0%, #f5f3f0 100%);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            font-size: 16px;
+            line-height: 1.6;
+            letter-spacing: 0.03em;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse 1000px 700px at 20% 20%, rgba(212, 165, 116, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(250, 249, 247, 0.8);
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(139, 115, 85, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--accent-cream);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            width: 20px;
+            height: 2px;
+            background: var(--accent-cream);
+            transition: all 300ms linear;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        #nav-menu {
+            display: none;
+            position: fixed;
+            top: 56px;
+            left: 0;
+            right: 0;
+            background: rgba(26, 24, 21, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px 28px;
+            flex-direction: column;
+            gap: 20px;
+            border-bottom: 1px solid rgba(42, 37, 32, 0.1);
+            z-index: 100;
+        }
+
+        #nav-menu.active {
+            display: flex;
+        }
+
+        #nav-menu a {
+            text-decoration: none;
+            color: var(--accent-cream);
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 300ms linear;
+            font-weight: 400;
+        }
+
+        #nav-menu a:hover {
+            color: var(--text-secondary);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 300ms linear;
+            font-weight: 400;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-cream);
+            transition: width 300ms linear;
+        }
+
+        nav a:hover {
+            color: var(--accent-cream);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+            padding: 110px 0 50px;
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--accent-cream);
+        }
+
+        .hero-text .subtitle {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .hero-visual {
+            width: 100%;
+            height: 360px;
+            background: linear-gradient(135deg, var(--surface-light) 0%, var(--accent-coffee) 100%);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(42, 37, 32, 0.1);
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(42, 37, 32, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .hero-visual::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to top, rgba(26, 24, 21, 0.4), transparent);
+        }
+
+        /* SECCIÓN DE EXPERIENCIA */
+        .experience-section {
+            padding: 70px 0;
+            background: var(--surface);
+            margin: 70px 0 0 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 55px;
+            color: var(--accent-cream);
+            text-align: center;
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 28px;
+        }
+
+        .experience-card {
+            background: var(--surface-light);
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border: 1px solid rgba(139, 115, 85, 0.1);
+            transition: all 300ms linear;
+            position: relative;
+        }
+
+        .experience-card:hover {
+            border-color: rgba(139, 115, 85, 0.25);
+            background: var(--surface-elevated);
+        }
+
+        .exp-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 300;
+            color: var(--accent-cream);
+            opacity: 0.4;
+        }
+
+        .exp-title {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--accent-cream);
+            text-transform: uppercase;
+        }
+
+        .exp-description {
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* FRAGANCIAS */
+        .fragrances-section {
+            padding: 70px 0;
+            background: var(--surface);
+        }
+
+        .fragrances-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 55px;
+            margin-top: 60px;
+        }
+
+        .fragrance-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .fragrance-card:nth-child(2) .frag-image {
+            order: -1;
+        }
+
+        .frag-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--surface-light) 0%, var(--accent-coffee) 100%);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(42, 37, 32, 0.1);
+        }
+
+        .frag-image::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -40%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(42, 37, 32, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+        }
+
+        .frag-content {
+            padding: 30px;
+            background: var(--surface-light);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border: 1px solid rgba(139, 115, 85, 0.1);
+        }
+
+        .frag-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--accent-cream);
+        }
+
+        .frag-notes {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-cream);
+            font-weight: 500;
+            opacity: 0.7;
+        }
+
+        .frag-description {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* CAFÉ */
+        .coffee-section {
+            padding: 70px 0;
+            background: var(--surface);
+        }
+
+        .coffee-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .coffee-image {
+            width: 100%;
+            height: 360px;
+            background: linear-gradient(135deg, var(--accent-coffee) 0%, var(--surface-light) 100%);
+            position: relative;
+            border: 1px solid rgba(42, 37, 32, 0.1);
+        }
+
+        .coffee-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(26, 24, 21, 0.3) 0%, transparent 100%);
+        }
+
+        .coffee-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            color: var(--accent-cream);
+        }
+
+        .coffee-text p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            color: var(--text-secondary);
+        }
+
+        /* TESTIMONIOS */
+        .testimonials-section {
+            padding: 70px 0;
+            background: var(--dark-surface);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial {
+            padding: 35px;
+            background: var(--surface-light);
+            border: 1px solid rgba(139, 115, 85, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .testimonial-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-cream);
+            font-weight: 500;
+        }
+
+        /* BOTONES */
+        .btn-primary {
+            background: var(--accent-coffee);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 300ms linear;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-cream);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-cream);
+            padding: 0;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            transition: color 300ms linear;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        .btn-secondary::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-cream);
+            transition: width 300ms linear;
+        }
+
+        .btn-secondary:hover {
+            color: var(--accent-coffee);
+        }
+
+        .btn-secondary:hover::after {
+            width: 100%;
+        }
+
+        /* FORMULARIO DE RESERVA */
+        .booking-section {
+            padding: 70px 0;
+            background: var(--surface);
+        }
+
+        .booking-content {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 32px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-cream);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(139, 115, 85, 0.15);
+            padding: 10px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            color: var(--text-primary);
+            transition: border-color 300ms linear;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-bottom-color: var(--accent-cream);
+            border-bottom-width: 1.5px;
+            padding-bottom: 9px;
+        }
+
+        .form-textarea {
+            resize: none;
+            min-height: 80px;
+        }
+
+        select.form-input {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--surface);
+            padding: 60px 0;
+            border-top: 1px solid rgba(139, 115, 85, 0.1);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(139, 115, 85, 0.1);
+            margin: 30px 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .social-links a {
+            color: var(--accent-cream);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 300ms linear;
+            font-weight: 500;
+        }
+
+        .social-links a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 100px 0 40px;
+                min-height: auto;
+            }
+
+            .hero-text h1 {
+                font-size: 44px;
+            }
+
+            .experiences-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .fragrances-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .fragrance-card {
+                grid-template-columns: 1fr;
+            }
+
+            .coffee-content {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 38px;
+                margin-bottom: 45px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 18px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .hero {
+                padding: 90px 0 30px;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+                margin-bottom: 16px;
+            }
+
+            .hero-text .subtitle {
+                font-size: 13px;
+                margin-bottom: 24px;
+            }
+
+            .hero-visual {
+                height: 280px;
+            }
+
+            .section-title {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+
+            .experiences-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-card {
+                padding: 28px 24px;
+            }
+
+            .exp-number {
+                font-size: 32px;
+            }
+
+            .exp-title {
+                font-size: 13px;
+            }
+
+            .exp-description {
+                font-size: 11px;
+            }
+
+            .frag-content {
+                padding: 24px;
+            }
+
+            .frag-name {
+                font-size: 26px;
+            }
+
+            .coffee-text h2 {
+                font-size: 32px;
+            }
+
+            .testimonial {
+                padding: 28px;
+            }
+
+            .btn-primary {
+                padding: 10px 24px;
+                font-size: 10px;
+            }
+
+            .form-group {
+                margin-bottom: 24px;
+            }
+
+            footer {
+                padding: 48px 0;
+            }
+
+            .social-links {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">BLIND</div>
+            <ul>
+                <li><a href="#experiencias">Experiencias</a></li>
+                <li><a href="#fragancias">Fragancias</a></li>
+                <li><a href="#cafe">Café</a></li>
+                <li><a href="#reserva">Reserva</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="nav-menu">
+        <a href="#experiencias">Experiencias</a>
+        <a href="#fragancias">Fragancias</a>
+        <a href="#cafe">Café</a>
+        <a href="#reserva">Reserva</a>
+    </div>
+
+    <section class="hero">
+        <div class="container" style="grid-column: 1;">
+            <div class="hero-text">
+                <h1>Crea conexiones sin fronteras visuales</h1>
+                <p class="subtitle">Una experiencia multisensorial donde los aromas, los sabores y las historias revelan
+                    lo que la vista no puede. En BLIND, desafiamos tus percepciones con fragancias de autor, café de
+                    especialidad y conexiones humanas auténticas.</p>
+                <button class="btn-primary">Reservar experiencia</button>
+            </div>
+        </div>
+        <div class="hero-visual"></div>
+    </section>
+
+    <section class="experience-section" id="experiencias">
+        <div class="container">
+            <h2 class="section-title">Nuestras Experiencias</h2>
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="exp-number">01</div>
+                    <h3 class="exp-title">Recorrido Sensorial</h3>
+                    <p class="exp-description">Un viaje educativo de 40 minutos para descubrir historias detrás de cada
+                        fragancia. Aprende a leer notas, familiarízate con materias primas premium, y descubre tu
+                        esencia.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="exp-number">02</div>
+                    <h3 class="exp-title">Maridaje Aromático</h3>
+                    <p class="exp-description">Saborea nuestro café de especialidad acompañado por fragancias. Cada
+                        bebida cuidadosamente emparejada con aromas, creando un diálogo entre los sentidos.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="exp-number">03</div>
+                    <h3 class="exp-title">Cena en la Oscuridad</h3>
+                    <p class="exp-description">Experimenta el deleite gastronómico cuando la vista se desvanece. Una
+                        cena multisensorial donde los aromas y texturas se vuelven protagonistas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fragrances-section" id="fragancias">
+        <div class="container">
+            <h2 class="section-title">Fragancias Insignia</h2>
+            <div class="fragrances-grid">
+                <div class="fragrance-card">
+                    <div class="frag-image"></div>
+                    <div class="frag-content">
+                        <div class="frag-name">Punto</div>
+                        <div class="frag-notes">Cítrico • Floral • Madera</div>
+                        <p class="frag-description">Premiada internacionalmente, Punto es nuestra interpretación del
+                            instante. Notas cítricas que se transforman en un corazón floral, terminando con bases de
+                            madera noble importada de Francia.</p>
+                        <button class="btn-secondary">Descubrir</button>
+                    </div>
+                </div>
+                <div class="fragrance-card">
+                    <div class="frag-image"></div>
+                    <div class="frag-content">
+                        <div class="frag-name">Rumba</div>
+                        <div class="frag-notes">Oriental • Especiado • Sensual</div>
+                        <p class="frag-description">Inspirada en ritmos latinoamericanos, Rumba despierta. Especias
+                            vibrantes danza con ámbar y vainilla, creando un aroma sin género que invita a encontrar tu
+                            propia identidad.</p>
+                        <button class="btn-secondary">Explorar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="coffee-section" id="cafe">
+        <div class="container">
+            <h2 class="section-title">Café de Especialidad</h2>
+            <div class="coffee-content">
+                <div class="coffee-image"></div>
+                <div class="coffee-text">
+                    <h2>Cada taza cuenta una historia</h2>
+                    <p>Nuestro café proviene de pequeños productores que comparten nuestra pasión por la excelencia.
+                        Cada grano es seleccionado y tostado con cuidado obsesivo para revelar sus características
+                        únicas.</p>
+                    <p>Servimos métodos de preparación tradicionales: pour-over, prensa francesa, Aeropress. Cada taza
+                        es una ceremonia donde el aroma se vuelve protagonista, preparándote para la experiencia que
+                        sigue.</p>
+                    <p>Los baristas de BLIND entienden que el café no es solo bebida: es un vehículo para desacelerar,
+                        reflexionar y conectar con el presente.</p>
+                    <button class="btn-primary">Ver menú de café</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros visitantes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Entramos viéndolo todo. Salimos sintiéndolo todo. BLIND cambió mi forma
+                        de percibir el mundo."</p>
+                    <p class="testimonial-author">— Sofía M.</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"La experiencia fue mágica. Cada fragancia cuenta una historia, cada
+                        taza de café es un poema."</p>
+                    <p class="testimonial-author">— Lucas P.</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Lo que más nos gustó es verlo habitado, compartido, disfrutado. BLIND
+                        es un espacio vivo de conexión."</p>
+                    <p class="testimonial-author">— Martina & Diego</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Un lugar donde los aromas son materiales de construcción. Preciso,
+                        curado, perfecto. Viví la experiencia con todos los sentidos."</p>
+                    <p class="testimonial-author">— Alejandro R.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="reserva">
+        <div class="container">
+            <h2 class="section-title">Reserva tu Experiencia</h2>
+            <div class="booking-content">
+                <form style="margin-top: 50px;">
+                    <div class="form-group">
+                        <label class="form-label">Nombre completo</label>
+                        <input type="text" class="form-input" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-input" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Experiencia deseada</label>
+                        <select class="form-input">
+                            <option value="">Selecciona una experiencia</option>
+                            <option value="sensorial">Recorrido Sensorial</option>
+                            <option value="maridaje">Maridaje Aromático</option>
+                            <option value="cena">Cena en la Oscuridad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Cantidad de personas</label>
+                        <input type="number" class="form-input" placeholder="1" min="1" max="20">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mensaje adicional</label>
+                        <textarea class="form-textarea" placeholder="Cuéntanos sobre ti..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Enviar reserva</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>BLIND — Fragancias de Autor & Café de Especialidad</p>
+            <p>Chacarita, Buenos Aires</p>
+            <div class="footer-divider"></div>
+            <p>Abierto de martes a domingo | 11:00 a 20:00</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">WhatsApp</a>
+                <a href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = navMenu.querySelectorAll('a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
